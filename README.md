@@ -19,7 +19,7 @@ Las `x` ocupan el lugar de los últimos dígitos, para no publicar teléfonos de
 
 Sirve para limpiar una lista de contactos antes de cargarla en un CRM o en WhatsApp.
 
-Corre en tu computadora: los teléfonos no se mandan a ningún servidor.
+No manda los teléfonos a ningún servidor: todo corre en la computadora de quien lo usa.
 
 ## Cómo decide
 
