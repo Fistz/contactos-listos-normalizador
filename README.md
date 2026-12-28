@@ -33,40 +33,31 @@ No comprueba si la línea está activa ni si tiene WhatsApp. ENACOM informa para
 
 ## Cómo se usa
 
-Hace falta Node 22 o más nuevo. Se instala desde GitHub:
+Hace falta Node 22 o más nuevo:
 
 ```bash
-npm install github:Fistz/contactos-listos-normalizador#v2.8.1
+npm install https://github.com/Fistz/contactos-listos-normalizador/releases/download/v2.9.0/contactos-listos-normalizador.tgz
 ```
-
-No uses la opción `--ignore-scripts`: el código se compila al instalar, y con esa opción el paquete puede quedar sin la carpeta `dist/` y no funcionar.
 
 ```js
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { enacomDesdeJson, normalizePhone } from 'contactos-listos-normalizador'
+import { cargarEnacom, normalizePhone } from 'contactos-listos-normalizador/node'
 
-// La copia de ENACOM viene dentro del paquete.
-const ruta = createRequire(import.meta.url).resolve(
-  'contactos-listos-normalizador/datos/enacom_lookup.json',
-)
-const { indLookup, indbloqData } = enacomDesdeJson(JSON.parse(readFileSync(ruta, 'utf8')))
+const { indLookup, indbloqData } = cargarEnacom()
 
-// El texto tal como está en tu lista. Cambiá las x por dígitos: así tapado devuelve un error.
-const telefono = '0351 15 612-xxxx'
-console.log(normalizePhone(telefono, indLookup, indbloqData))
-// { e164: '+549351612xxxx', tipo: 'celular', localidad: 'Córdoba', certeza: 'Alta', ... }
+// El teléfono de la Casa Rosada.
+console.log(normalizePhone('(011) 4344-3600', indLookup, indbloqData))
+// { e164: '+541143443600', tipo: 'fijo', localidad: 'AMBA', certeza: 'Alta', ... }
 ```
 
-En el navegador, `loadEnacom(url)` baja la copia de ENACOM (unos 2,4 MB) desde donde la publiques.
+En el navegador se importa de `contactos-listos-normalizador`, sin `/node`, y `loadEnacom(url)` baja la copia de ENACOM (unos 2,4 MB) desde donde la publiques.
 
 Todas las funciones, los campos del resultado y los avisos están en el [manual de uso](docs/manual-de-uso.md).
 
-Para probarlo sin escribir código, bajá el repo y corré esto, con las `x` cambiadas por dígitos:
+Para probarlo sin escribir código, bajá el repo y corré esto. Entre comillas va cualquier teléfono:
 
 ```bash
 npm install
-node ejemplos/uso-basico.mjs "0351 15 612-xxxx"
+node ejemplos/uso-basico.mjs "(011) 4344-3600"
 ```
 
 ## Documentos

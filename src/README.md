@@ -22,6 +22,7 @@ Los archivos terminados en `.test.ts` son pruebas automáticas y están al lado 
 | `index.ts`                | La puerta de entrada: lista lo que se puede usar desde afuera.                                                            |
 | `normalize.ts`            | La función principal, `normalizePhone`. Decide en qué orden se prueba cada lectura.                                       |
 | `batch.ts`                | Normaliza listas enteras, de una vez o por tandas.                                                                        |
+| `node.ts`                 | La puerta de entrada para Node: lo de `index.ts` y `cargarEnacom()`, que lee la copia de ENACOM del disco.                |
 | `enacom.ts`               | Carga la copia de ENACOM.                                                                                                 |
 | `types.ts`                | La forma de los datos: qué campos tiene un resultado.                                                                     |
 | `avisos.ts`               | La lista de avisos posibles.                                                                                              |

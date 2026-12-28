@@ -2,13 +2,17 @@
 
 Para quien ya instaló el normalizador y lo va a usar desde su código: qué funciones hay, qué trae cada campo del resultado y qué significa cada aviso.
 
-Todo lo que se puede usar sale de `contactos-listos-normalizador` (el archivo [`src/normalizer/index.ts`](../src/normalizer/index.ts)). Lo demás es interno y puede cambiar sin aviso.
+Todo lo que se puede usar sale de `contactos-listos-normalizador` (el archivo [`src/normalizer/index.ts`](../src/normalizer/index.ts)). En Node conviene importarlo de `contactos-listos-normalizador/node`, que suma `cargarEnacom()`. Lo demás es interno y puede cambiar sin aviso.
 
 ## Funciones
 
+### `cargarEnacom()`
+
+Solo en Node, desde `contactos-listos-normalizador/node`. Lee la copia de ENACOM que viene en el paquete y devuelve `{ indLookup, indbloqData }`: las dos tablas que piden las demás funciones. Conviene llamarla una sola vez y reusar lo que devuelve, porque lee un archivo de 2,4 MB.
+
 ### `enacomDesdeJson(json)`
 
-Recibe el contenido de `datos/enacom_lookup.json` ya leído (`JSON.parse`) y devuelve `{ indLookup, indbloqData }`: las dos tablas que piden las demás funciones. Conviene armarlas una sola vez y reusarlas.
+Recibe el contenido de `datos/enacom_lookup.json` ya leído (`JSON.parse`) y devuelve las mismas dos tablas. Para cuando el JSON se carga de otra forma, por ejemplo si el programa se empaqueta en un solo archivo.
 
 ### `loadEnacom(url)`
 

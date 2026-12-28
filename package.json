@@ -1,6 +1,6 @@
 {
   "name": "contactos-listos-normalizador",
-  "version": "2.8.1",
+  "version": "2.9.0",
   "description": "Normaliza y clasifica teléfonos argentinos: E.164, localidad, provincia y tipo de línea, con la numeración pública de ENACOM",
   "license": "MIT",
   "author": "Fistz",
@@ -11,6 +11,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
     },
     "./datos/enacom_lookup.json": "./datos/enacom_lookup.json",
     "./package.json": "./package.json"
