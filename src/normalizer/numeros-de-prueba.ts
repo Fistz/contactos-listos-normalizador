@@ -23,6 +23,13 @@ const RELLENO_DEL_COMPARADOR = '3579246813'
 // las pruebas de sufijo necesitan escribir sola después de una barra.
 const COLAS_PERMITIDAS = new Set(['0221'])
 
+// Teléfonos de organismos públicos, publicados por ellos, para que un ejemplo ande tal como está
+// escrito. Uno por uno y con la página donde figura.
+const TELEFONOS_PUBLICOS = new Set([
+  '01143443600', // Casa Rosada: https://www.argentina.gob.ar/node/1529
+  '541143443600', // el mismo, como sale
+])
+
 // Dígitos que no son un teléfono: el bloque de ENACOM de una prueba y constantes.
 const DIGITOS_PERMITIDOS = new Set([
   RELLENO_DEL_COMPARADOR,
@@ -96,6 +103,7 @@ export function numerosQueNoSonDeRelleno(
     const numero = m[0]
     const digitos = numero.replace(/\D/g, '')
     if (digitos.length < 7 || /^(\d)\1+$/.test(digitos) || DIGITOS_PERMITIDOS.has(digitos)) continue
+    if (TELEFONOS_PUBLICOS.has(digitos)) continue
     if (paraLeer[digitos] || asignados[digitos]) continue // un bloque: una asignación, no una línea
     if (/^(\d{1,2}-\d{1,2}-\d{4}|\d{4}-\d{2}-\d{2})$/.test(numero)) continue // una fecha
     const linea = texto.slice(0, m.index).split('\n').length

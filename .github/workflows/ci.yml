@@ -39,6 +39,18 @@ jobs:
       # Prueba que el paquete se importe como lo instala otra persona. El número cae en un bloque
       # que ENACOM no asignó: el resultado es "no figura", y lo que importa es que corra.
       - run: node ejemplos/uso-basico.mjs "0351 15 644-3579"
+      # Instala el paquete en una carpeta vacía, con los scripts de npm apagados, y corre ahí el
+      # ejemplo del README tal como está escrito.
+      - name: Instalarlo desde cero y correr el ejemplo
+        run: |
+          paquete="$PWD/$(npm pack --silent --ignore-scripts)"
+          mkdir "$RUNNER_TEMP/desde-cero"
+          sed -n '/^```js$/,/^```$/p' README.md | sed '1d;$d' > "$RUNNER_TEMP/desde-cero/ejemplo.mjs"
+          cd "$RUNNER_TEMP/desde-cero"
+          npm init -y > /dev/null
+          npm install --ignore-scripts "$paquete"
+          node ejemplo.mjs | tee salida.txt
+          grep -q "tipo: 'fijo'" salida.txt
       # Que el paquete traiga solo lo necesario (dist/, los datos, README y LICENSE).
       - run: node scripts/revisar-paquete.mjs
 

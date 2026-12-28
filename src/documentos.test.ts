@@ -23,26 +23,29 @@ function documentos(carpeta = ''): string[] {
 /** Lo que está entre comillas simples en un pedazo de código: '...'. */
 const entreComillas = (texto: string) => [...texto.matchAll(/'([^']*)'/g)].map((m) => m[1])
 
-describe('el ejemplo del README corre copiado y pegado', () => {
+describe('el ejemplo del README', () => {
   const ejemplo = /```js\n([\s\S]*?)```/.exec(leer('README.md'))![1]
-  // Usa dist/, como quien lo instala: `npm install` la compila.
-  const correr = (codigo: string) =>
-    execFileSync(process.execPath, ['--input-type=module', '-e', codigo], {
+
+  test('corre copiado y pegado, y da lo que dice el comentario', () => {
+    const prometido = ejemplo.slice(ejemplo.lastIndexOf('// {')).match(/\w+: '[^']+'/g)!
+    expect(prometido).toHaveLength(4)
+    // Usa dist/, como quien lo instala: `npm install` la compila.
+    const salida = execFileSync(process.execPath, ['--input-type=module', '-e', ejemplo], {
       cwd: RAIZ,
       encoding: 'utf8',
     })
-
-  test('tal cual, avisa que hay dígitos tapados', () => {
-    expect(correr(ejemplo)).toContain('digitos-tapados')
-  })
-
-  test('con las x cambiadas por dígitos, da lo que dice el comentario', () => {
-    const conDigitos = ejemplo.replaceAll('xxxx', '3579')
-    const prometido = conDigitos.slice(conDigitos.lastIndexOf('// {')).match(/\w+: '[^']+'/g)!
-    expect(prometido).toHaveLength(4)
-    const salida = correr(conDigitos)
     expect(prometido.filter((dato) => !salida.includes(dato))).toEqual([])
   })
+})
+
+test('solo node.ts usa módulos de Node: el resto tiene que andar en el navegador', () => {
+  const carpeta = join(RAIZ, 'src/normalizer')
+  const conNode = readdirSync(carpeta).filter(
+    (f) =>
+      !/\.test\.ts$|-para-pruebas\.ts$|^numeros-de-prueba\.ts$/.test(f) &&
+      /from '(?:node:|\.\/node\.ts)/.test(readFileSync(join(carpeta, f), 'utf8')),
+  )
+  expect(conNode).toEqual(['node.ts'])
 })
 
 describe('docs/manual-de-uso.md describe la API que existe', () => {
@@ -87,6 +90,9 @@ describe('docs/manual-de-uso.md describe la API que existe', () => {
       .flatMap((m) => m[1].split(','))
       .map((s) => s.trim())
       .filter(Boolean)
+    const deNode = leer('src/normalizer/node.ts').matchAll(/export function (\w+)/g)
+    exportados.push(...[...deNode].map((m) => m[1]))
+    expect(exportados).toContain('cargarEnacom')
     expect(exportados).toContain('normalizePhone')
     expect(exportados.filter((x) => !api.includes(x))).toEqual([])
   })

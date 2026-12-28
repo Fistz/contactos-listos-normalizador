@@ -2,14 +2,9 @@
  * Ejemplo mínimo en Node, igual a como lo usa quien lo instala. Desde la raíz del repo, después
  * de `npm install` (que compila la librería en dist/), con uno o más teléfonos:
  *
- *   node ejemplos/uso-basico.mjs "0351 15 612-xxxx" "11 4788 xxxx"
- *
- * (cambiando las x por dígitos). El repo no trae teléfonos de ejemplo para no publicar números
- * que podrían ser de alguien.
+ *   node ejemplos/uso-basico.mjs "(011) 4344-3600"
  */
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { enacomDesdeJson, normalizePhone } from 'contactos-listos-normalizador'
+import { cargarEnacom, normalizePhone } from 'contactos-listos-normalizador/node'
 
 const telefonos = process.argv.slice(2)
 if (telefonos.length === 0) {
@@ -17,10 +12,7 @@ if (telefonos.length === 0) {
   process.exit(1)
 }
 
-// La copia de ENACOM viene dentro del paquete.
-const require = createRequire(import.meta.url)
-const ruta = require.resolve('contactos-listos-normalizador/datos/enacom_lookup.json')
-const { indLookup, indbloqData } = enacomDesdeJson(JSON.parse(readFileSync(ruta, 'utf8')))
+const { indLookup, indbloqData } = cargarEnacom()
 
 for (const crudo of telefonos) {
   const r = normalizePhone(crudo, indLookup, indbloqData)

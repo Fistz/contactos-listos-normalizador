@@ -14,7 +14,14 @@ const PERMITIDOS = [
   /^datos\/enacom_lookup\.json$/,
   /^dist\/[\w.-]+\.(js|d\.ts)$/,
 ]
-const OBLIGATORIOS = ['dist/index.js', 'dist/index.d.ts', 'datos/enacom_lookup.json', 'LICENSE']
+const OBLIGATORIOS = [
+  'dist/index.js',
+  'dist/index.d.ts',
+  'dist/node.js',
+  'dist/node.d.ts',
+  'datos/enacom_lookup.json',
+  'LICENSE',
+]
 // Un poco más que hoy (230 kB): si crece mucho de golpe, algo se coló.
 const MAXIMO_KB = 400
 

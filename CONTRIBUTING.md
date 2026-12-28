@@ -59,7 +59,7 @@ Están sueltos en la carpeta principal porque cada herramienta los busca ahí.
 
 ## Reglas del código
 
-- Un número completo de las pruebas, comentarios y documentos tiene que caer en un bloque que ENACOM no asignó: así no puede ser de nadie. Para que el normalizador lo lea, el bloque se agrega a `BLOQUES_DE_PRUEBA` (en `src/normalizer/enacom-para-pruebas.ts`) con la localidad y el tipo de un bloque real de la misma característica, y la prueba usa `tablaDePrueba()`. `numeros-de-prueba.test.ts` rechaza cualquier número completo en un bloque asignado, aunque termine en `0000` o `1234`.
+- Un número completo de las pruebas, comentarios y documentos tiene que caer en un bloque que ENACOM no asignó: así no puede ser de nadie. Para que el normalizador lo lea, el bloque se agrega a `BLOQUES_DE_PRUEBA` (en `src/normalizer/enacom-para-pruebas.ts`) con la localidad y el tipo de un bloque real de la misma característica, y la prueba usa `tablaDePrueba()`. `numeros-de-prueba.test.ts` rechaza cualquier número completo en un bloque asignado, aunque termine en `0000` o `1234`. La única excepción es `TELEFONOS_PUBLICOS`, con el teléfono oficial que usa el ejemplo del README.
 - Para hablar de un bloque real, escribí el bloque y no un número: `0351 422-xxxx`, o la clave `351422`.
 - Los 0800, 0810, 0600 y 0610 no están en la tabla de ENACOM, así que no hay forma de saber si están libres. Antes de agregar uno, buscalo en la web.
 - Un archivo nuevo se agrega a la tabla que lo explica (en este archivo, en `src/README.md` o en `scripts/README.md`). Una prueba lo controla.
