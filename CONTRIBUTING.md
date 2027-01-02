@@ -48,6 +48,7 @@ Están sueltos en la carpeta principal porque cada herramienta los busca ahí.
 | --------------------- | ----------------------------------------------------------------------------------------------- |
 | `package.json`        | Nombre, versión, comandos y dependencias (el código de terceros que usa).                       |
 | `package-lock.json`   | La versión exacta de cada dependencia, para que a todos se les instale lo mismo. Lo genera npm. |
+| `CLAUDE.md`           | Reglas que lee Claude Code (un asistente de programación) al trabajar en el repo.               |
 | `tsconfig.json`       | Cómo se revisa el código, que está en TypeScript (JavaScript con tipos).                        |
 | `tsconfig.build.json` | Cómo se convierte a JavaScript al instalarlo.                                                   |
 | `vitest.config.ts`    | Vitest, que corre las pruebas.                                                                  |
