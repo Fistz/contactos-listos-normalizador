@@ -69,6 +69,7 @@ Para usar el normalizador alcanza con este README y el manual de uso.
 | [Manual de uso](docs/manual-de-uso.md)             | Qué funciones hay, qué devuelven y qué significa cada aviso.                     |
 | [Origen de los datos](docs/origen-de-los-datos.md) | De dónde salen los datos, qué límites tienen y cómo se actualizan.               |
 | [Prueba de calidad](docs/prueba-de-calidad.md)     | Cómo se comprueba que lee bien, con los resultados y los casos que falla.        |
+| [Decisiones](docs/DECISIONES.md)                   | Qué se decidió o descartó, y por qué.                                            |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md)               | Cómo reportar un número mal leído, proponer un cambio y qué hay en cada carpeta. |
 | [`LICENSE`](LICENSE)                               | El permiso legal para usar el código.                                            |
 
